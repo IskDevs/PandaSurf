@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PandaSurf — Loading…</title>
+  <style>
+    :root{
+      --bg1:#0f1115;
+      --bg2:#1a1f29;
+      --card:#12151c;
+      --muted:#a2a8b3;
+      --text:#e8ecf1;
+      --accent:#7aa2ff;
+      --ok:#70e1a1;
+      --warn:#f0c36a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1000px 600px at 80% -10%, rgba(122,162,255,.12), transparent 40%),
+                  radial-gradient(800px 500px at -10% 90%, rgba(112,225,161,.10), transparent 40%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      font:16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Arial, sans-serif;
+      display:flex; align-items:center; justify-content:center; padding:32px;
+    }
+    .wrap{width:clamp(320px, 90vw, 980px);}
+    .brand{display:flex; align-items:center; gap:16px; margin-bottom:18px}
+    .logo{width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg,#ffb5c0,#7aa2ff); box-shadow:0 10px 30px rgba(122,162,255,.25)}
+    h1{margin:0; font-size:32px; letter-spacing:.3px}
+    .subtitle{margin:6px 0 0; color:var(--muted); font-size:14px}
+    .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; margin-top:18px}
+    @media (max-width: 860px){ .grid{grid-template-columns:1fr; } }
+    .card{background:rgba(18,21,28,.7); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px 18px}
+    .card h2{margin:0 0 10px; font-size:18px}
+    ul{margin:10px 0 0 20px; padding:0}
+    li{margin:6px 0}
+    .tiny{font-size:12px; color:var(--muted)}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(122,162,255,.12); border:1px solid rgba(122,162,255,.25); color:#cfe0ff; font-size:12px; margin-left:8px}
+    .row{display:flex; gap:8px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:8px; padding:10px 14px;
+      border-radius:12px; text-decoration:none; color:var(--text);
+      background:#181c24; border:1px solid rgba(255,255,255,.08);
+    }
+    .btn:hover{background:#1b2029}
+    .progress{height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; margin-top:10px}
+    .bar{height:100%; width:25%; background:linear-gradient(90deg, var(--accent), #9ec5ff); animation:load 3s ease-in-out infinite}
+    @keyframes load {
+      0%{transform:translateX(-80%)}
+      50%{transform:translateX(10%)}
+      100%{transform:translateX(120%)}
+    }
+    code{background:rgba(255,255,255,.06); padding:2px 6px; border-radius:6px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>PandaSurf <span class="pill">Surf Server</span></h1>
+        <p class="subtitle" id="server-sub">Loading… enjoy the ride!</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Rules</h2>
+        <ul>
+          <li>Be respectful — no harassment, hate speech, or ear-rape.</li>
+          <li>No cheating or scripts/macros. Play fair.</li>
+          <li>Don’t block stages or grief other players.</li>
+          <li>No advertising or spamming chat/voice.</li>
+          <li>Use English in voice; any language in chat is fine.</li>
+          <li>Stay in start zones if you’re AFK; let speedrunners pass.</li>
+          <li>Exploiting timers or map bugs will be wiped and may be banned.</li>
+        </ul>
+        <p class="tiny">By joining you agree to follow the rules and admin decisions.</p>
+        <div class="progress" aria-hidden="true"><div class="bar"></div></div>
+      </section>
+
+      <aside class="card">
+        <h2>Quick Info</h2>
+        <ul style="list-style:none; margin-left:0">
+          <li><strong>Map:</strong> <span id="map">surf_kitsune</span></li>
+          <li><strong>Gamemode:</strong> <span id="gm">PandaSurf / SBS</span></li>
+          <li><strong>Players:</strong> <span id="players">—</span></li>
+        </ul>
+        <div class="row" style="margin-top:12px">
+          <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3549238156" target="_blank" rel="noopener">Workshop Collection</a>
+          <a class="btn" href="#" id="discord" target="_blank" rel="noopener">Discord</a>
+        </div>
+        <p class="tiny" style="margin-top:10px">Tip: press <strong>F1</strong> for help, <strong>Tab</strong> for the custom scoreboard.</p>
+      </aside>
+
+      <section class="card">
+        <h2>Surf Tips</h2>
+        <ul>
+          <li>Don’t press <kbd>W</kbd> on ramps. Use <kbd>A</kbd>/<kbd>D</kbd> to carve; move your mouse smoothly.</li>
+          <li>Hold <kbd>S</kbd> only to control landing; let go before the next ramp.</li>
+          <li>Look ahead: aim where you want to go, not at the ramp edge.</li>
+          <li>Use <code>!r</code> to reset, <code>!stage</code> to practice, <code>!bonus</code> for bonuses (if available).</li>
+          <li>Improve consistency first; speed comes naturally.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Changelog</h2>
+        <ul>
+          <li><strong>Today:</strong> Initial server setup, Pointshop2 + mCasino, surf map pool.</li>
+          <li><strong>Next:</strong> Timer upgrades, cosmetics, seasonal events.</li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="tiny" style="margin-top:14px">PandaSurf — © 2025. This is a community fan server.</p>
+  </div>
+
+  <script>
+    // Optional: allow passing ?map=...&gm=...&players=...&discord=...
+    const q = new URLSearchParams(location.search);
+    const map = q.get("map"), gm = q.get("gm"), players = q.get("players"), disc = q.get("discord");
+    if(map) document.getElementById("map").textContent = map;
+    if(gm)  document.getElementById("gm").textContent  = gm;
+    if(players) document.getElementById("players").textContent = players;
+    if(disc){ const a = document.getElementById("discord"); a.href = disc; a.textContent = "Discord Server"; }
+    document.getElementById("server-sub").textContent = "Welcome! Downloading content…";
+  </script>
+</body>
+</html>
