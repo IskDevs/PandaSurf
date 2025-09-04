@@ -1,133 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PandaSurf — Loading…</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PandaSurf / SBS — Loading…</title>
   <style>
-    :root{
-      --bg1:#0f1115;
-      --bg2:#1a1f29;
-      --card:#12151c;
-      --muted:#a2a8b3;
-      --text:#e8ecf1;
-      --accent:#7aa2ff;
-      --ok:#70e1a1;
-      --warn:#f0c36a;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      background: radial-gradient(1000px 600px at 80% -10%, rgba(122,162,255,.12), transparent 40%),
-                  radial-gradient(800px 500px at -10% 90%, rgba(112,225,161,.10), transparent 40%),
-                  linear-gradient(180deg, var(--bg1), var(--bg2));
-      color:var(--text);
-      font:16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Arial, sans-serif;
-      display:flex; align-items:center; justify-content:center; padding:32px;
-    }
-    .wrap{width:clamp(320px, 90vw, 980px);}
-    .brand{display:flex; align-items:center; gap:16px; margin-bottom:18px}
-    .logo{width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg,#ffb5c0,#7aa2ff); box-shadow:0 10px 30px rgba(122,162,255,.25)}
-    h1{margin:0; font-size:32px; letter-spacing:.3px}
-    .subtitle{margin:6px 0 0; color:var(--muted); font-size:14px}
-    .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:16px; margin-top:18px}
-    @media (max-width: 860px){ .grid{grid-template-columns:1fr; } }
-    .card{background:rgba(18,21,28,.7); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px 18px}
-    .card h2{margin:0 0 10px; font-size:18px}
-    ul{margin:10px 0 0 20px; padding:0}
-    li{margin:6px 0}
-    .tiny{font-size:12px; color:var(--muted)}
-    .pill{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(122,162,255,.12); border:1px solid rgba(122,162,255,.25); color:#cfe0ff; font-size:12px; margin-left:8px}
-    .row{display:flex; gap:8px; flex-wrap:wrap}
-    .btn{
-      display:inline-flex; align-items:center; gap:8px; padding:10px 14px;
-      border-radius:12px; text-decoration:none; color:var(--text);
-      background:#181c24; border:1px solid rgba(255,255,255,.08);
-    }
-    .btn:hover{background:#1b2029}
-    .progress{height:10px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; margin-top:10px}
-    .bar{height:100%; width:25%; background:linear-gradient(90deg, var(--accent), #9ec5ff); animation:load 3s ease-in-out infinite}
-    @keyframes load {
-      0%{transform:translateX(-80%)}
-      50%{transform:translateX(10%)}
-      100%{transform:translateX(120%)}
-    }
-    code{background:rgba(255,255,255,.06); padding:2px 6px; border-radius:6px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:12px}
+    :root { --bg:#0b0f14; --card:#121821; --muted:#94a3b8; --text:#e2e8f0; --accent:#38bdf8; }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,Inter,Arial;background:linear-gradient(180deg,#0b0f14,#0a0e13 45%,#0b0f14);color:var(--text);}
+    .wrap{max-width:980px;margin:48px auto;padding:0 20px;}
+    header{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+    header h1{margin:0;font-size:22px;font-weight:700}
+    header .badge{font-size:12px;color:#0b0f14;background:var(--accent);padding:2px 8px;border-radius:999px}
+    .loadingbar{width:100%;height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-bottom:24px}
+    .loadingbar-fill{height:100%;width:0%;background:var(--accent);transition:width .2s linear}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card h2{margin:0 0 10px;font-size:16px;color:#cbd5e1}
+    p{margin:6px 0}
+    code{background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+    .tiny{font-size:13px;color:var(--muted)}
+    .list{list-style:none;padding:0;margin:0}
+    .list li{padding:6px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .list li:first-child{border-top:none}
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+    .accent{color:var(--accent)}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="brand">
-      <div class="logo" aria-hidden="true"></div>
-      <div>
-        <h1>PandaSurf <span class="pill">Surf Server</span></h1>
-        <p class="subtitle" id="server-sub">Loading… enjoy the ride!</p>
-      </div>
+    <header>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" opacity=".2"/>
+        <path d="M7 13l3 3 7-7" stroke="currentColor" stroke-width="2" />
+      </svg>
+      <h1>PandaSurf / SBS</h1>
+      <span class="badge">Loading…</span>
+    </header>
+
+    <!-- Simulated Loading Bar -->
+    <div class="loadingbar">
+      <div class="loadingbar-fill" id="loadingbar"></div>
     </div>
 
     <div class="grid">
       <section class="card">
-        <h2>Rules</h2>
-        <ul>
-          <li>Be respectful — no harassment, hate speech, or ear-rape.</li>
-          <li>No cheating or scripts/macros. Play fair.</li>
-          <li>Don’t block stages or grief other players.</li>
-          <li>No advertising or spamming chat/voice.</li>
-          <li>Use English in voice; any language in chat is fine.</li>
-          <li>Stay in start zones if you’re AFK; let speedrunners pass.</li>
-          <li>Exploiting timers or map bugs will be wiped and may be banned.</li>
-        </ul>
-        <p class="tiny">By joining you agree to follow the rules and admin decisions.</p>
-        <div class="progress" aria-hidden="true"><div class="bar"></div></div>
+        <h2>Quick Info</h2>
+        <p>Map: <span id="qi-map" class="accent">—</span></p>
+        <p>Gamemode: <span id="qi-gamemode" class="accent">—</span></p>
+        <p>Players: <span id="qi-players" class="accent">—</span></p>
+
+        <p class="tiny" style="margin-top:10px">
+          Tip: <strong>F3</strong> = Inventory/Shop, <strong>F2</strong> = Third Person,
+          <code>/Casino</code> is for casino, <code>!rtv</code> to change map,
+          <code>!practice</code> to practice, <code>!normal</code> for normal.
+          Press <strong>Tab</strong> for the custom scoreboard.
+        </p>
       </section>
 
       <aside class="card">
-        <h2>Quick Info</h2>
-        <ul style="list-style:none; margin-left:0">
-          <li><strong>Map:</strong> <span id="map">surf_kitsune</span></li>
-          <li><strong>Gamemode:</strong> <span id="gm">PandaSurf / SBS</span></li>
-          <li><strong>Players:</strong> <span id="players">—</span></li>
+        <h2>Rules & Tips</h2>
+        <ul class="list">
+          <li>If you're AFK, wait in the start zone so speedrunners can pass.</li>
+          <li>Use <code>!practice</code> to practice and <code>!normal</code> to return to normal mode.</li>
         </ul>
-        <div class="row" style="margin-top:12px">
-          <a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3549238156" target="_blank" rel="noopener">Workshop Collection</a>
-          <a class="btn" href="#" id="discord" target="_blank" rel="noopener">Discord</a>
-        </div>
-        <p class="tiny" style="margin-top:10px">Tip: press <strong>F1</strong> for help, <strong>Tab</strong> for the custom scoreboard.</p>
       </aside>
-
-      <section class="card">
-        <h2>Surf Tips</h2>
-        <ul>
-          <li>Don’t press <kbd>W</kbd> on ramps. Use <kbd>A</kbd>/<kbd>D</kbd> to carve; move your mouse smoothly.</li>
-          <li>Hold <kbd>S</kbd> only to control landing; let go before the next ramp.</li>
-          <li>Look ahead: aim where you want to go, not at the ramp edge.</li>
-          <li>Use <code>!r</code> to reset, <code>!stage</code> to practice, <code>!bonus</code> for bonuses (if available).</li>
-          <li>Improve consistency first; speed comes naturally.</li>
-        </ul>
-      </section>
-
-      <section class="card">
-        <h2>Changelog</h2>
-        <ul>
-          <li><strong>Today:</strong> Initial server setup, Pointshop2 + mCasino, surf map pool.</li>
-          <li><strong>Next:</strong> Timer upgrades, cosmetics, seasonal events.</li>
-        </ul>
-      </section>
     </div>
 
-    <p class="tiny" style="margin-top:14px">PandaSurf — © 2025. This is a community fan server.</p>
+    <section class="card" style="margin-top:18px;">
+      <h2>Keys &amp; Commands</h2>
+      <ul class="list">
+        <li><strong>F3</strong> — Inventory / Shop</li>
+        <li><strong>F2</strong> — Third Person</li>
+        <li><code>/Casino</code> — Casino</li>
+        <li><code>!rtv</code> — Vote to change map</li>
+        <li><code>!practice</code> — Practice mode</li>
+        <li><code>!normal</code> — Return to normal</li>
+      </ul>
+    </section>
+
+    <footer>Workshop Collection • Discord • Have fun!</footer>
   </div>
 
   <script>
-    // Optional: allow passing ?map=...&gm=...&players=...&discord=...
-    const q = new URLSearchParams(location.search);
-    const map = q.get("map"), gm = q.get("gm"), players = q.get("players"), disc = q.get("discord");
-    if(map) document.getElementById("map").textContent = map;
-    if(gm)  document.getElementById("gm").textContent  = gm;
-    if(players) document.getElementById("players").textContent = players;
-    if(disc){ const a = document.getElementById("discord"); a.href = disc; a.textContent = "Discord Server"; }
-    document.getElementById("server-sub").textContent = "Welcome! Downloading content…";
+    // Simulated progress bar
+    let progress = 0;
+    const bar = document.getElementById("loadingbar");
+    const interval = setInterval(() => {
+      progress += Math.random() * 5; // increments 0–5%
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+      }
+      bar.style.width = progress + "%";
+    }, 400);
+
+    // GMod fills these values by calling GameDetails()
+    window.GameDetails = function (serverName, serverURL, mapName, maxPlayers, steamID64, gamemode) {
+      document.getElementById("qi-map").textContent = mapName || '—';
+      document.getElementById("qi-gamemode").textContent = gamemode || '—';
+      document.getElementById("qi-players").textContent = `— / ${maxPlayers ?? '—'}`;
+    };
+
+    // Fallback if opened outside of GMod
+    setTimeout(() => {
+      if (document.getElementById('qi-map').textContent === '—') {
+        document.getElementById('qi-map').textContent = 'surf_kitsune';
+        document.getElementById('qi-gamemode').textContent = 'PandaSurf / SBS';
+        document.getElementById('qi-players').textContent = '— / —';
+      }
+    }, 1200);
   </script>
 </body>
 </html>
